@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Shooter Game</title>
+    <script>
+        const socket = new WebSocket('ws://yourserver.com:port');
+
+        socket.addEventListener('open', function (event) {
+            console.log('Connected to the server');
+        });
+
+        socket.addEventListener('message', function (event) {
+            console.log('Message from server ', event.data);
+        });
+
+        function sendMessage(message) {
+            socket.send(message);
+        }
+    </script>
+</head>
+<body>
+    <h1>Welcome to the Multiplayer Shooter Game!</h1>
+    <button onclick="sendMessage('Player has joined!')">Join Game</button>
+</body>
+</html>
